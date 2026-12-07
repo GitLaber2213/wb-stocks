@@ -1,0 +1,8 @@
+CREATE TABLE "SyncRun" (
+    "id" SERIAL PRIMARY KEY,
+    "startedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "finishedAt" TIMESTAMP(3),
+    "mode" TEXT,
+    "updated" INTEGER NOT NULL DEFAULT 0,
+    "errors" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[]
+);
