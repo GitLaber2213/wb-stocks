@@ -82,6 +82,15 @@ export class WbClient {
       return configured;
     }
 
+    const warehouses = await this.warehouses();
+    if (warehouses.length !== 1) {
+      const options = warehouses.map(({ id, name }) => `${name} (ID ${id})`);
+      throw new Error(`Укажите WB_WAREHOUSE_ID: ${options.join(', ')}`);
+    }
+    return String(warehouses[0].id);
+  }
+
+  async warehouses() {
     const body = await this.marketplaceRequest(
       '/api/v3/warehouses',
       'GET',
@@ -103,13 +112,7 @@ export class WbClient {
     if (warehouses.length === 0) {
       throw new Error('WB не вернул ни одного склада');
     }
-    if (warehouses.length > 1) {
-      const options = warehouses.map(({ id, name }) => `${name} (ID ${id})`);
-      throw new Error(
-        `WB вернул несколько складов. Укажите WB_WAREHOUSE_ID: ${options.join(', ')}`,
-      );
-    }
-    return String(warehouses[0].id);
+    return warehouses;
   }
 
   async update(warehouse: string, stocks: Stock[]) {
